@@ -1,11 +1,12 @@
 using UnityEngine;
 
-public class SpikeTrap : MonoBehaviour
+public class SpikeTrap : ArenaEffect
 {
     [SerializeField] private int energyLoss = 20;
-    private void OnTriggerEnter2D(Collider2D other)
+    protected override int EnergyChange => -energyLoss;
+
+    protected override void Apply(PlayerController player)
     {
-        if (other.TryGetComponent<PlayerController>(out var player))
-            player.ChangeEnergy(-energyLoss);
+        player.ChangeEnergy(EnergyChange);
     }
 }
