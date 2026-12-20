@@ -136,3 +136,16 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# Unity project is inside this repository
+My project 1/[Ll]ibrary/
+My project 1/[Tt]emp/
+My project 1/[Oo]bj/
+My project 1/[Bb]uild/
+My project 1/[Bb]uilds/
+My project 1/[Ll]ogs/
+My project 1/[Uu]ser[Ss]ettings/
+My project 1/*.csproj
+My project 1/*.sln*
+My project 1/.vsconfig
+
