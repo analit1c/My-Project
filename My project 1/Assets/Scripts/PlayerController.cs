@@ -1,19 +1,21 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IEnergyStatus
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private int maxEnergy = 100;
     [SerializeField] private int startEnergy = 70;
 
     private Vector2 movement;
+    private int energy;
+
     public int Energy
     {
         get => energy;
         private set => energy = Mathf.Clamp(value, 0, maxEnergy);
     }
-    private int energy;
+
     public bool IsAlive => Energy > 0;
 
     private void Start()

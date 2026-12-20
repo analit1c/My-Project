@@ -2,18 +2,12 @@ using UnityEngine;
 
 public abstract class ArenaEffect : MonoBehaviour
 {
-    protected abstract int EnergyChange { get; }
+    public abstract void ApplyTo(PlayerController player);
 
     protected void OnTriggerEnter2D(Collider2D other)
     {
         if (!other.TryGetComponent<PlayerController>(out var player)) return;
-        Apply(player);
+        ArenaGame.Instance.ActivateEffect(this, player);
         Destroy(gameObject);
     }
-
-    protected virtual void Apply(PlayerController player)
-    {
-        player.ChangeEnergy(EnergyChange);
-    }
 }
-
